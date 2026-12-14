@@ -4,7 +4,7 @@
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#19488c"><link rel="icon" href="icon-192.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IPV Packing List Maker V2.1</title>
+<title>IPV Packing List Maker V2.3</title>
 <script>
 /*!
 
@@ -57,20 +57,25 @@ tfoot td{font-weight:700;border-top:2px solid var(--ink)}
 .msg{color:var(--ok);font-size:13px}
 
 :root{--bg:#eaf1fa;--panel:#fff;--ink:#172b48;--mute:#506781;--line:#c6d7e9;--brand:#19488c;--soft:#e0ecfa;--ok:#17744a;--bad:#b3392f;--warn:#fff4e0}body{background:linear-gradient(135deg,#dceafa,#f7fbff 55%,#c9def5);min-height:100vh}header{background:#19488c;color:white;border-radius:0 0 12px 12px;padding-bottom:8px}header p,nav button,nav button.on{color:white}nav button.on{border-color:white}header img{width:150px;display:block;margin-bottom:8px}.btn{color:white}input,select{background:white;color:#172b48}input.pending,select.pending{background:#fff59d}input[hidden]{display:none}#boxChoices label{display:inline-flex;align-items:center;gap:5px;margin-right:12px}#boxChoices input{width:auto}#plan td, #tot td{text-align:center}#plan td:nth-child(2){text-align:left}#plan th{text-align:center}
+
+/* Corporate theme, shared by all pages */
+:root{color-scheme:light;--brand:#104b91;--ink:#102d55;--mute:#486580;--line:#bed4eb;--soft:#e6f2ff;--panel:#fff}
+body{background:#eaf5ff url('theme.svg') center/100% 100% fixed no-repeat;min-height:100vh}
+header{max-width:none;display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:18px 4%;background:linear-gradient(105deg,#073c85,#1269b7);border-radius:0;box-shadow:0 3px 14px #123b7026}header img{width:155px;margin:0}header h1{font-size:19px;flex:1}header p{display:none}nav{margin:0;border:0;flex-wrap:wrap;gap:8px}nav button,nav button.on{border:1px solid #ffffff55;border-radius:9px;background:#073b7b;color:white;font-weight:600;padding:10px 15px}nav button.on{background:#fff;color:#104b91}#install{float:none!important;background:#0870d7;border-radius:9px}main{max-width:1500px;padding:26px 4% 100px}.panel{border-radius:14px;box-shadow:0 5px 20px #174d8314;background:#fffffff5;padding:20px}.panel h2{color:#104b91;border-bottom:1px solid #d9e7f5;padding-bottom:9px;font-size:18px}.btn,.btn.big{background:linear-gradient(110deg,#104b91,#0866ba);border-color:#104b91;color:#fff;border-radius:8px}.btn.alt{background:white;color:#104b91}.btn:hover,nav button:hover{filter:brightness(.94)}th{background:#e1effd;color:#123c70}input,select{border-radius:6px}input.pending,select.pending{background:#fff59d}#home{position:relative;text-align:center;min-height:65vh;padding:35px 12px 60px}#home .hero-icon{width:clamp(140px,22vw,280px);border-radius:22%;box-shadow:0 10px 28px #164e8533}#home h2{font-size:clamp(27px,4.2vw,62px);line-height:1.15;margin:20px 0 12px;color:#073477}#home .company{letter-spacing:.22em;font-size:clamp(12px,1.6vw,22px);color:#104b91}#home .actions{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:40px}#home .actions button{font-size:clamp(16px,2vw,24px);padding:22px 32px;min-width:240px;box-shadow:0 6px 16px #123b7022}#home .version{display:inline-block;background:#0866ba;color:white;font-size:.4em;vertical-align:middle;border-radius:9px;padding:6px 12px}#home .watermark{position:absolute;right:0;top:30%;width:32%;opacity:.07;pointer-events:none;z-index:-1}@media(max-width:700px){header{gap:12px}header h1{min-width:180px}nav{width:100%}nav button{font-size:12px;padding:8px}main{padding:15px 12px 65px}.panel{padding:12px}}
 </style>
 </head>
 <body>
 <header>
 <img src="logo.png" alt="Incepta"><button class="btn" id="install" style="float:right;border-color:white">Install App</button>
-  <h1>IPV Packing List Maker V2.1</h1>
+  <h1>IPV Packing List Maker V2.3</h1>
   <p>Order details dao, cartons ar weight auto hishab hobe, Excel packing list download koro.</p>
   <nav id="nav">
-    <button data-t="ord" class="on">ORDER DETAILS &amp; PACKING LIST</button>
+    <button data-t="home" class="on">Home</button><button data-t="ord">ORDER DETAILS &amp; PACKING LIST</button>
     <button data-t="prod">INFORMATION</button>
   </nav>
 </header>
 <main>
-<section id="ord" class="on">
+<section id="home" class="on"><img class="watermark" src="logo.png" alt=""><img class="hero-icon" src="icon-512.png" alt="IPV Packing List Maker"><h2>IPV Packing List Maker <span class="version">V2.3</span></h2><div class="company">INCEPTA PHARMACEUTICALS LTD.</div><div class="actions"><button class="btn" id="homeOrder">Create Packing List</button><button class="btn" id="homeInfo">INFORMATION<br><small>Product &amp; Cold Box</small></button></div></section><section id="ord">
   <div class="panel"><h2>Shipment details</h2><div class="grid"><div><label>Cold box selection</label><select id="mode"><option value="">Select mode</option><option value="same">Same Type</option><option value="different">Different Type</option></select></div><div id="singleBox"><label>Cold box type</label><select id="box"></select></div><div id="boxChoices"></div></div>
     <div class="grid">
       <div><label>Year</label><input id="yr" type="number"></div>
@@ -140,8 +145,9 @@ function buildPlan(d,db){
     const choices=db.boxes.filter(b=>keys.includes(b.key)&&Number.isInteger(p.caps[b.key])&&p.caps[b.key]>0).sort((a,b)=>p.caps[b.key]-p.caps[a.key]);
     if(!choices.length){warn.push(`Line ${ix+1}: ${p.name} has no capacity for selected cold boxes.`);return}
     if(!l.batch||!l.mfg||!l.exp)warn.push(`Line ${ix+1}: ${p.name} - Batch/MFG/EXP complete na.`);
+    if(p.wt==null||p.wt===''||!Number.isFinite(Number(p.wt))||Number(p.wt)<=0||choices.some(b=>b.wt==null||b.wt===''||!Number.isFinite(Number(b.wt))||Number(b.wt)<0)){warn.push(`Line ${ix+1}: Check product and cold box weights in INFORMATION (kg).`);return}
     let left=qty;
-    const add=(b,k)=>{const net=r3(k*(+p.wt||0));cartons.push({no:++no,name:p.name,code:p.code,pack:p.pack||'',k,net,gross:r3(net+(+b.wt||0)),batch:l.batch||'',mfg:l.mfg||'',exp:l.exp||'',dim:b.dim});left-=k};
+    const add=(b,k)=>{const net=r3(k*Number(p.wt));cartons.push({no:++no,name:p.name,code:p.code,pack:p.pack||'',k,net,gross:r3(k*Number(p.wt)+Number(b.wt)),batch:l.batch||'',mfg:l.mfg||'',exp:l.exp||'',dim:b.dim});left-=k};
     for(const b of choices){const cap=p.caps[b.key];while(left>=cap)add(b,cap)}
     if(left){const fit=[...choices].reverse().find(b=>p.caps[b.key]>=left);add(fit||choices[choices.length-1],left)}
   });
@@ -175,6 +181,8 @@ async function buildXlsx(d,db,plan,Z,type){
     else extra+=`<row r="${r}" spans="1:6" s="31" customFormat="1">`+v.map((x,c)=>cx('ABCDEF'[c]+r,` s="${c?32:30}"`,x)).join('')+'</row>';
   });
   if(extra){s1=s1.replace('</sheetData>',()=>extra+'</sheetData>');s1=s1.replace(/<dimension ref="[^"]*"\/>/,`<dimension ref="A1:F${11+ls.length}"/>`)}
+  s1=s1.replace(/<row\b([^>]*\br="(\d+)"[^>]*)>/g,(m,a,r)=>{const n=Number(r);const h=n===1?30:n===10?22:[2,4,8,9].includes(n)?5:n===11?20:17;return '<row'+a.replace(/\s(?:ht|customHeight)="[^"]*"/g,'')+` ht="${h}" customHeight="1">`});
+  s1=s1.replace(/<row r="(\d+)"[^>]*>[\s\S]*?<\/row>/g,(m,r)=>Number(r)>11+ls.length?'':m);
   s1=s1.replace(/<extLst>[\s\S]*<\/extLst>/,'');
   zip.file('xl/worksheets/sheet1.xml',s1);
   /* PACKING LIST (sheet2) */
@@ -183,9 +191,9 @@ async function buildXlsx(d,db,plan,Z,type){
   const ST={"A": 145, "B": 146, "C": 147, "D": 148, "E": 149, "F": 150, "G": 151, "H": 152, "I": 153, "J": 154, "K": 155};
   const rows=plan.cartons.map((k,i)=>{
     const r=i+3,dt=dimText(k.dim).split('\n');
-    const lines=Math.max(Math.ceil(k.name.length/26),dt.reduce((a,t)=>a+Math.ceil(t.length/23),0),1);
+    const lines=1;
     const V={A:k.no,B:k.name,C:cn(k.code),D:k.pack,E:k.k,F:k.net,G:k.gross,H:k.batch,I:fmtM(k.mfg),J:fmtM(k.exp),K:dt.join('\n')};
-    return `<row r="${r}" spans="1:15" s="1" customFormat="1" ht="${(lines*20.25+(lines>1?5:0)).toFixed(2)}" customHeight="1">`+Object.keys(ST).map(c=>cx(c+r,` s="${ST[c]}"`,V[c])).join('')+'</row>';
+    return `<row r="${r}" spans="1:11" ht="20.25" customHeight="1">`+Object.keys(ST).map(c=>cx(c+r,` s="${ST[c]}"`,V[c])).join('')+'</row>';
   }).join('');
   const a=s2.indexOf('<row r="3"'),b=s2.indexOf('</sheetData>');
   s2=s2.slice(0,a)+rows+s2.slice(b);
@@ -202,6 +210,16 @@ async function buildXlsx(d,db,plan,Z,type){
     }
     if(plan.cartons.length+2-start>=1)mergeRefs.push(`${col}${start}:${col}${plan.cartons.length+2}`);
   }
+  const heights=plan.cartons.map(()=>20.25);
+  for(const col of ['B','K']){
+    for(let i=0;i<plan.cartons.length;){let j=i+1;const value=col==='B'?plan.cartons[i].name:plan.cartons[i].dim;
+      while(j<plan.cartons.length&&(col==='B'?plan.cartons[j].name:plan.cartons[j].dim)===value)j++;
+      const lines=col==='B'?Math.ceil(String(value).length/30):dimText(value).split('\n').reduce((a,t)=>a+Math.ceil(t.length/30),0);
+      const needed=20.25*Math.max(1,lines);if(needed>(j-i)*20.25)heights[i]=Math.max(heights[i],needed-(j-i-1)*20.25);i=j;
+    }
+  }
+  s2=s2.replace(/<row r="(\d+)"[^>]*>/g,(m,r)=>Number(r)>=3?m.replace(/ht="[^"]*"/,`ht="${heights[Number(r)-3]}"`):m);
+  for(const ref of mergeRefs){const [,col,start,end]=ref.match(/^([A-Z]+)(\d+):[A-Z]+(\d+)$/);for(let r=Number(start)+1;r<=Number(end);r++)s2=setCell(s2,col+r,'');}
   if(mergeRefs.length){
     const extraMerges=mergeRefs.map(r=>`<mergeCell ref="${r}"/>`).join('');
     if(s2.includes('</mergeCells>')){
@@ -211,8 +229,8 @@ async function buildXlsx(d,db,plan,Z,type){
       s2=s2.replace('</worksheet>',mc+'</worksheet>');
     }
   }
-  if(!d.printLogger){
-    s2=s2.replace(/<c r="[MN]\d+"[^>]*(?:\/>|>[\s\S]*?<\/c>)/g,'');
+  {
+    s2=s2.replace(/<c r="[LMNO]\d+"[^>]*?(?:\/>|>[\s\S]*?<\/c>)/g,'');
     s2=s2.replace(/<mergeCell ref="M1:N1"\/>/,'');
     s2=s2.replace(/<col\b[^>]*\bmin="(?:13|14)"[^>]*\/>/g,'');
     s2=s2.replace('</cols>','<col min="13" max="14" hidden="1" width="2" customWidth="1"/></cols>');
@@ -371,6 +389,8 @@ $('#f2').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileRe
   rd.readAsText(f);e.target.value=''};
 
 renderProducts();renderOrder();
+$('#homeOrder').onclick=()=>document.querySelector('nav button[data-t="ord"]').click();
+$('#homeInfo').onclick=()=>document.querySelector('nav button[data-t="prod"]').click();
 function paint(){document.querySelectorAll('input:not([type=file]):not([type=checkbox]),select').forEach(e=>e.classList.toggle('pending',!e.value.trim()&&e.id!=='title'&&e.dataset.k!=='exp'))}
 document.addEventListener('input',paint);document.addEventListener('change',paint);new MutationObserver(paint).observe(document.body,{childList:true,subtree:true});paint();
 let installEvent;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e});$('#install').onclick=async()=>{if(installEvent){await installEvent.prompt();installEvent=null}else alert('Use Chrome or Edge menu > Install app / Install this site as an app. If already installed, open from Start menu.')};

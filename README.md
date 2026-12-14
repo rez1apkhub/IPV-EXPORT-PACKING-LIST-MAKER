@@ -1,2 +1,3 @@
-IPV Packing List Maker V2.1
-Upload all files to repository root. GitHub Pages: main / root. Open HTTPS site in Chrome/Edge, Install App; enable desktop shortcut if offered. First load online; offline after service worker caches files. Backup before updating. Local data stays in same browser/origin. No APK or cloud. Test actual shipments before production.
+# IPV Packing List Maker V2.3 — Web Only
+Back up your existing data before updating. Upload all files in this ZIP to the existing GitHub repository root, commit, and deploy main / (root) via GitHub Pages. Refresh after deployment. Chrome/Edge Install App is available when the browser permits installation. After the service worker caches the files, the app can work offline. Existing local storage keys and Excel calculation code are unchanged. No APK, cloud or login.
+Theme recreated from the supplied reference using CSS and SVG; controls are live HTML. Browser and Excel visual testing remain required.
