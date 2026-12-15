@@ -7,3 +7,5 @@ Export contains only PACKING LIST. INFORMATION weight units default to kg (origi
 V2.7: PO number, per-product cold box override, drug content weight, compact home page, English instructions, single-sheet export. Existing master weights are in kg; explicitly select g for gram values. Legacy values exactly 1000 times the supplied master value are normalized when not explicitly marked g. Missing drug data blocks export until filled volume and density are entered. Install detection depends on browser support. Back up local data before updating.
 
 V2.7: left-aligned cold box choices, compact preview carton column, twelve consistent distinct Excel column fills.
+
+V2.8: preview totals moved outside the fixed-width table into a single-line summary with horizontal overflow on narrow screens.

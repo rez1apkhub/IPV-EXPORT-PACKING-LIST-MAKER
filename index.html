@@ -4,7 +4,7 @@
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#19488c"><link rel="icon" href="icon-192.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IPV Packing List Maker V2.7</title>
+<title>IPV Packing List Maker V2.8</title>
 <script>
 /*!
 
@@ -63,13 +63,15 @@ tfoot td{font-weight:700;border-top:2px solid var(--ink)}
 body{background:#eaf5ff url('theme.svg') center/100% 100% fixed no-repeat;min-height:100vh}
 header{max-width:none;display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:18px 4%;background:linear-gradient(105deg,#073c85,#1269b7);border-radius:0;box-shadow:0 3px 14px #123b7026}header img{width:155px;margin:0}header h1{font-size:19px;flex:1}header p{display:none}nav{margin:0;border:0;flex-wrap:wrap;gap:8px}nav button,nav button.on{border:1px solid #ffffff55;border-radius:9px;background:#073b7b;color:white;font-weight:600;padding:10px 15px}nav button.on{background:#fff;color:#104b91}#install{float:none!important;background:#0870d7;border-radius:9px}main{max-width:1500px;padding:26px 4% 100px}.panel{border-radius:14px;box-shadow:0 5px 20px #174d8314;background:#fffffff5;padding:20px}.panel h2{color:#104b91;border-bottom:1px solid #d9e7f5;padding-bottom:9px;font-size:18px}.btn,.btn.big{background:linear-gradient(110deg,#104b91,#0866ba);border-color:#104b91;color:#fff;border-radius:8px}.btn.alt{background:white;color:#104b91}.btn:hover,nav button:hover{filter:brightness(.94)}th{background:#e1effd;color:#123c70}input,select{border-radius:6px}input.pending,select.pending{background:#fff59d}#home{position:relative;text-align:center;min-height:65vh;padding:35px 12px 60px}#home .hero-icon{width:clamp(140px,22vw,280px);border-radius:22%;box-shadow:0 10px 28px #164e8533}#home h2{font-size:clamp(27px,4.2vw,62px);line-height:1.15;margin:20px 0 12px;color:#073477}#home .company{letter-spacing:.22em;font-size:clamp(12px,1.6vw,22px);color:#104b91}#home .actions{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:40px}#home .actions button{font-size:clamp(16px,2vw,24px);padding:22px 32px;min-width:240px;box-shadow:0 6px 16px #123b7022}#home .version{display:inline-block;background:#0866ba;color:white;font-size:.4em;vertical-align:middle;border-radius:9px;padding:6px 12px}#home .watermark{position:absolute;right:0;top:30%;width:32%;opacity:.07;pointer-events:none;z-index:-1}@media(max-width:700px){header{gap:12px}header h1{min-width:180px}nav{width:100%}nav button{font-size:12px;padding:8px}main{padding:15px 12px 65px}.panel{padding:12px}}
 #home{min-height:0;padding:12px 12px 30px}#home .hero-icon{width:clamp(100px,15vh,150px)}#home h2{margin:12px 0 8px;font-size:clamp(26px,3.5vw,48px)}#home .actions{margin-top:18px}#home .actions button{padding:15px 24px}main{padding-top:16px}#install[hidden]{display:none!important}
-#orderTable td:nth-child(7),#orderTable th:nth-child(7){width:1%;white-space:nowrap} #orderTable .cold-choice{display:flex;align-items:center;justify-content:flex-start;gap:6px;white-space:nowrap;margin:3px 0} #orderTable .cold-choice input{width:14px;height:14px;flex:0 0 14px;margin:0;padding:0} #previewTable{table-layout:fixed;width:100%;min-width:1396px} #previewTable th{text-align:center;white-space:normal;overflow-wrap:normal} #previewTable td{overflow-wrap:anywhere} #previewTable th:first-child,#previewTable td:first-child{width:76px;text-align:center} #previewTable td:nth-child(2){text-align:left}
+#orderTable td:nth-child(7),#orderTable th:nth-child(7){width:1%;white-space:nowrap} #orderTable .cold-choice{display:flex;align-items:center;justify-content:flex-start;gap:6px;white-space:nowrap;margin:3px 0} #orderTable .cold-choice input{width:14px;height:14px;flex:0 0 14px;margin:0;padding:0} #previewTable{table-layout:fixed;width:100%;min-width:1396px} #previewTable th{text-align:center;white-space:normal;overflow-wrap:normal} #previewTable td{overflow-wrap:anywhere} #previewTable th:first-child,#previewTable tbody td:first-child{width:76px;text-align:center} #previewTable td:nth-child(2){text-align:left}
+#previewSummary{overflow-x:auto;white-space:nowrap;font-size:14px;padding:10px 0;color:var(--ink)}
+#previewSummary:empty{display:none}
 </style>
 </head>
 <body>
 <header>
 <img src="logo.png" alt="Incepta"><button class="btn" id="install" style="float:right;border-color:white">Install App</button>
-  <h1>IPV Packing List Maker V2.7</h1>
+  <h1>IPV Packing List Maker V2.8</h1>
   <p>Enter order details to calculate carton quantities and weights and export the packing list.</p>
   <nav id="nav">
     <button data-t="home" class="on">Home</button><button data-t="ord">ORDER DETAILS &amp; PACKING LIST</button>
@@ -77,7 +79,7 @@ header{max-width:none;display:flex;align-items:center;gap:20px;flex-wrap:wrap;pa
   </nav>
 </header>
 <main>
-<section id="home" class="on"><img class="watermark" src="logo.png" alt=""><img class="hero-icon" src="icon-512.png" alt="IPV Packing List Maker"><h2>IPV Packing List Maker <span class="version">V2.7</span></h2><div class="company">INCEPTA PHARMACEUTICALS LTD.</div><div class="actions"><button class="btn" id="homeOrder">Create Packing List</button><button class="btn" id="homeInfo">INFORMATION<br><small>Product &amp; Cold Box</small></button></div></section><section id="ord">
+<section id="home" class="on"><img class="watermark" src="logo.png" alt=""><img class="hero-icon" src="icon-512.png" alt="IPV Packing List Maker"><h2>IPV Packing List Maker <span class="version">V2.8</span></h2><div class="company">INCEPTA PHARMACEUTICALS LTD.</div><div class="actions"><button class="btn" id="homeOrder">Create Packing List</button><button class="btn" id="homeInfo">INFORMATION<br><small>Product &amp; Cold Box</small></button></div></section><section id="ord">
   <div class="panel"><h2>Shipment details</h2>
     <div class="grid">
       <div><label>Year</label><input id="yr" type="number"></div>
@@ -98,7 +100,7 @@ header{max-width:none;display:flex;align-items:center;gap:20px;flex-wrap:wrap;pa
     <div id="warns"></div>
     <div class="scroll"><table id="previewTable"><colgroup><col style="width:76px"><col style="width:235px"><col style="width:105px"><col style="width:85px"><col style="width:105px"><col style="width:120px"><col style="width:100px"><col style="width:100px"><col style="width:110px"><col style="width:90px"><col style="width:90px"><col style="width:180px"></colgroup>
       <thead><tr><th style="background:#B7DEE8;color:#000">Carton No.</th><th style="background:#FCD5B5;color:#000">Product name</th><th style="background:#E8D9F1;color:#000">Code</th><th style="background:#FFF2CC;color:#000">Pack size</th><th style="background:#E6B9B8;color:#000" class="n">Boxes/cold box</th><th style="background:#D8E4BC;color:#000" class="n">Drug Content Weight (KG)</th><th style="background:#B8CCE4;color:#000" class="n">Net Weight (KG)</th><th style="background:#DDD9C4;color:#000" class="n">Gross Weight (KG)</th><th style="background:#FAC090;color:#000">Batch</th><th style="background:#CCCCFF;color:#000">MFG</th><th style="background:#D99694;color:#000">EXP</th><th style="background:#DCE6F1;color:#000">Dimension</th></tr></thead>
-      <tbody id="plan"></tbody><tfoot id="tot"></tfoot></table></div>
+      <tbody id="plan"></tbody></table></div><div id="previewSummary" role="status" aria-live="polite"></div>
     <div class="row"><button class="btn big" id="dl">Download Excel</button><button class="btn alt" id="clr">Clear order</button></div>
   </div>
 </section>
@@ -294,11 +296,11 @@ function renderPlan(){
   $('#title').placeholder=autoTitle(D())||'Packing List of NEPAL 144/26 Order';
   const p=buildPlan(D(),db);
   $('#warns').innerHTML=p.warn.map(w=>`<div class="warn">${esc(w)}</div>`).join('');
-  if(!p.cartons.length){$('#plan').innerHTML='<tr><td colspan="12" class="empty">Select a product and enter a quantity to preview cartons.</td></tr>';$('#tot').innerHTML='';return}
+  if(!p.cartons.length){$('#plan').innerHTML='<tr><td colspan="12" class="empty">Select a product and enter a quantity to preview cartons.</td></tr>';$('#previewSummary').innerHTML='';return}
   $('#plan').innerHTML=p.cartons.map(k=>`<tr><td>${k.no}</td><td>${esc(k.name)}</td><td>${esc(k.code)}</td><td>${esc(k.pack)}</td><td class="n">${k.k}</td><td class="n">${k.drug===''?'':k.drug.toFixed(2)}</td><td class="n">${k.net.toFixed(2)}</td><td class="n">${k.gross.toFixed(2)}</td><td>${esc(k.batch)}</td><td>${fmtM(k.mfg)}</td><td>${fmtM(k.exp)}</td><td>${esc(k.dim)}</td>
 </tr>`).join('');
   const s=f=>r3(p.cartons.reduce((a,k)=>a+f(k),0));
-  $('#tot').innerHTML=`Total no. of cold boxes: <b>${p.cartons.length}</b> &nbsp; | &nbsp; Total no. of products (packs): <b>${p.cartons.reduce((a,k)=>a+k.k,0)}</b>`;
+  $('#previewSummary').innerHTML=`Total no. of cold boxes: <b>${p.cartons.length}</b> &nbsp; | &nbsp; Total no. of products (packs): <b>${p.cartons.reduce((a,k)=>a+k.k,0)}</b>`;
 }
 $('#plan').oninput=e=>{const c=e.target.dataset.c;if(c){D().serials[c]=e.target.value;save()}};
 $('#clr').onclick=()=>{if(confirm('Clear all current order details?')){db.draft=newDraft();save();renderOrder()}};
