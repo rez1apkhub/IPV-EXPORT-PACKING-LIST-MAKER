@@ -4,7 +4,7 @@
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#19488c"><link rel="icon" href="icon-192.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IPV Packing List Maker V2.4</title>
+<title>IPV Packing List Maker V2.5</title>
 <script>
 /*!
 
@@ -62,40 +62,40 @@ tfoot td{font-weight:700;border-top:2px solid var(--ink)}
 :root{color-scheme:light;--brand:#104b91;--ink:#102d55;--mute:#486580;--line:#bed4eb;--soft:#e6f2ff;--panel:#fff}
 body{background:#eaf5ff url('theme.svg') center/100% 100% fixed no-repeat;min-height:100vh}
 header{max-width:none;display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:18px 4%;background:linear-gradient(105deg,#073c85,#1269b7);border-radius:0;box-shadow:0 3px 14px #123b7026}header img{width:155px;margin:0}header h1{font-size:19px;flex:1}header p{display:none}nav{margin:0;border:0;flex-wrap:wrap;gap:8px}nav button,nav button.on{border:1px solid #ffffff55;border-radius:9px;background:#073b7b;color:white;font-weight:600;padding:10px 15px}nav button.on{background:#fff;color:#104b91}#install{float:none!important;background:#0870d7;border-radius:9px}main{max-width:1500px;padding:26px 4% 100px}.panel{border-radius:14px;box-shadow:0 5px 20px #174d8314;background:#fffffff5;padding:20px}.panel h2{color:#104b91;border-bottom:1px solid #d9e7f5;padding-bottom:9px;font-size:18px}.btn,.btn.big{background:linear-gradient(110deg,#104b91,#0866ba);border-color:#104b91;color:#fff;border-radius:8px}.btn.alt{background:white;color:#104b91}.btn:hover,nav button:hover{filter:brightness(.94)}th{background:#e1effd;color:#123c70}input,select{border-radius:6px}input.pending,select.pending{background:#fff59d}#home{position:relative;text-align:center;min-height:65vh;padding:35px 12px 60px}#home .hero-icon{width:clamp(140px,22vw,280px);border-radius:22%;box-shadow:0 10px 28px #164e8533}#home h2{font-size:clamp(27px,4.2vw,62px);line-height:1.15;margin:20px 0 12px;color:#073477}#home .company{letter-spacing:.22em;font-size:clamp(12px,1.6vw,22px);color:#104b91}#home .actions{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:40px}#home .actions button{font-size:clamp(16px,2vw,24px);padding:22px 32px;min-width:240px;box-shadow:0 6px 16px #123b7022}#home .version{display:inline-block;background:#0866ba;color:white;font-size:.4em;vertical-align:middle;border-radius:9px;padding:6px 12px}#home .watermark{position:absolute;right:0;top:30%;width:32%;opacity:.07;pointer-events:none;z-index:-1}@media(max-width:700px){header{gap:12px}header h1{min-width:180px}nav{width:100%}nav button{font-size:12px;padding:8px}main{padding:15px 12px 65px}.panel{padding:12px}}
-</style>
+#home{min-height:0;padding:12px 12px 30px}#home .hero-icon{width:clamp(100px,15vh,150px)}#home h2{margin:12px 0 8px;font-size:clamp(26px,3.5vw,48px)}#home .actions{margin-top:18px}#home .actions button{padding:15px 24px}main{padding-top:16px}#install[hidden]{display:none!important}</style>
 </head>
 <body>
 <header>
 <img src="logo.png" alt="Incepta"><button class="btn" id="install" style="float:right;border-color:white">Install App</button>
-  <h1>IPV Packing List Maker V2.4</h1>
-  <p>Order details dao, cartons ar weight auto hishab hobe, Excel packing list download koro.</p>
+  <h1>IPV Packing List Maker V2.5</h1>
+  <p>Enter order details to calculate carton quantities and weights and export the packing list.</p>
   <nav id="nav">
     <button data-t="home" class="on">Home</button><button data-t="ord">ORDER DETAILS &amp; PACKING LIST</button>
     <button data-t="prod">INFORMATION</button>
   </nav>
 </header>
 <main>
-<section id="home" class="on"><img class="watermark" src="logo.png" alt=""><img class="hero-icon" src="icon-512.png" alt="IPV Packing List Maker"><h2>IPV Packing List Maker <span class="version">V2.4</span></h2><div class="company">INCEPTA PHARMACEUTICALS LTD.</div><div class="actions"><button class="btn" id="homeOrder">Create Packing List</button><button class="btn" id="homeInfo">INFORMATION<br><small>Product &amp; Cold Box</small></button></div></section><section id="ord">
+<section id="home" class="on"><img class="watermark" src="logo.png" alt=""><img class="hero-icon" src="icon-512.png" alt="IPV Packing List Maker"><h2>IPV Packing List Maker <span class="version">V2.5</span></h2><div class="company">INCEPTA PHARMACEUTICALS LTD.</div><div class="actions"><button class="btn" id="homeOrder">Create Packing List</button><button class="btn" id="homeInfo">INFORMATION<br><small>Product &amp; Cold Box</small></button></div></section><section id="ord">
   <div class="panel"><h2>Shipment details</h2><div class="grid"><div><label>Cold box selection</label><select id="mode"><option value="">Select mode</option><option value="same">Same Type</option><option value="different">Different Type</option></select></div><div id="singleBox"><label>Cold box type</label><select id="box"></select></div><div id="boxChoices"></div></div>
     <div class="grid">
       <div><label>Year</label><input id="yr" type="number"></div>
       <div><label>Country name</label><input id="country"></div>
       <div><label>Order no.</label><input id="ordNo"></div>
-      <div><label>Packing list title (auto; nijer moto likhle oita use hobe)</label><input id="title"></div>
+      <div><label>PO No.</label><input id="poNo" placeholder="Enter PO number or NA"></div><div><label>Packing list title (optional override)</label><input id="title"></div>
       
     </div>
   </div>
   <div class="panel"><h2>Order details</h2>
     <div class="scroll"><table style="min-width:900px">
-      <thead><tr><th style="width:30%">Product name</th><th>Shelf life</th><th>Batch no.</th><th>MFG date</th><th>EXP date</th><th>Quantity</th><th></th></tr></thead>
+      <thead><tr><th style="width:30%">Product name</th><th>Shelf life</th><th>Batch no.</th><th>MFG date</th><th>EXP date</th><th>Quantity</th><th>Cold box confirmation / override</th><th></th></tr></thead>
       <tbody id="lines"></tbody></table></div>
     <div class="row"><button class="btn alt" id="addLine">+ Add product</button></div>
-    <p class="note">Product + MFG date dile EXP auto set hoy (Product Information-er shelf life theke). Date format: JUL 26 (JUL 2026 ba 07/26 likhleo cholbe). Chaile EXP nijer haate change kora jay. Quantity = koto pack/box.</p>
+    <p class="note">Expiry dates are calculated from the manufacturing date and product shelf life. Enter dates as JUL 26, JUL 2026 or 07/26. Expiry dates may be edited manually. Enter quantity in packs.</p>
   </div>
   <div class="panel"><h2>Packing list preview</h2>
     <div id="warns"></div>
     <div class="scroll"><table style="min-width:1100px">
-      <thead><tr><th style="background:#B7DEE8;color:#000">Carton</th><th style="background:#FCD5B5;color:#000">Product name</th><th style="background:#FCD5B5;color:#000">Code</th><th style="background:#D7E4BD;color:#000">Pack size</th><th class="n" style="background:#E6B9B8;color:#000">Boxes/cold box</th><th class="n" style="background:#C4BD97;color:#000">Net (kg)</th><th class="n" style="background:#8EB4E3;color:#000">Gross (kg)</th><th style="background:#FAC090;color:#000">Batch</th><th style="background:#CCCCFF;color:#000">MFG</th><th style="background:#D99694;color:#000">EXP</th><th style="background:#DDD9C3;color:#000">Dimension</th></tr></thead>
+      <thead><tr><th style="background:#B7DEE8;color:#000">Carton</th><th style="background:#FCD5B5;color:#000">Product name</th><th style="background:#FCD5B5;color:#000">Code</th><th style="background:#D7E4BD;color:#000">Pack size</th><th class="n" style="background:#E6B9B8;color:#000">Boxes/cold box</th><th class="n">Drug Content Weight (KG)</th><th class="n" style="background:#C4BD97;color:#000">Net Weight (KG)</th><th class="n" style="background:#8EB4E3;color:#000">Gross Weight (KG)</th><th style="background:#FAC090;color:#000">Batch</th><th style="background:#CCCCFF;color:#000">MFG</th><th style="background:#D99694;color:#000">EXP</th><th style="background:#DDD9C3;color:#000">Dimension</th></tr></thead>
       <tbody id="plan"></tbody><tfoot id="tot"></tfoot></table></div>
     <div class="row"><button class="btn big" id="dl">Download Excel</button><button class="btn alt" id="clr">Clear order</button></div>
   </div>
@@ -103,12 +103,12 @@ header{max-width:none;display:flex;align-items:center;gap:20px;flex-wrap:wrap;pa
 
 <section id="prod">
   <div class="panel"><h2>INFORMATION</h2>
-    <p class="note" style="margin-top:0">Ekhane product ba cold box-er kono data change, add ba delete korle ORDER DETAILS &amp; PACKING LIST page ar Excel download-e sob jayga-te auto update hobe. Data ei browser-e save thake.</p>
+    <p class="note" style="margin-top:0">Changes to product and cold box information are applied to order details and Excel exports. Data is stored locally in this browser.</p>
   </div>
   <div class="panel"><h2>Cold boxes</h2>
     <div class="scroll"><table style="min-width:640px"><thead><tr><th>Cold box name</th><th>Dimension</th><th>Cold box weight</th><th>Unit</th><th></th></tr></thead><tbody id="blist"></tbody></table></div>
     <div class="row"><button class="btn" id="addB">+ New cold box</button></div>
-    <p class="note">Notun cold box add korle Products table-e oi cold box-er jonno notun "Packs in ..." column ashe.</p>
+    <p class="note">Adding a cold box creates a corresponding capacity column in the product table.</p>
   </div>
   <div class="panel"><h2>Products</h2>
     <div class="scroll"><table style="min-width:1000px"><thead id="phead"></thead><tbody id="plist"></tbody></table></div>
@@ -120,7 +120,7 @@ header{max-width:none;display:flex;align-items:center;gap:20px;flex-wrap:wrap;pa
       <input type="file" id="f1" accept=".xlsx" hidden><input type="file" id="f2" accept=".json" hidden>
       <span class="msg" id="msg"></span>
     </div>
-    <p class="note">Capacity khali thakle oi cold box-e product-ta pack kora jabe na. Pack size product name theke (jemon 10's) prefill kora, tomar format onujayi thik kore nio.</p>
+    <p class="note">A blank capacity indicates that the product cannot be packed in that cold box. Verify the pack size before exporting.</p>
   </div>
 </section>
 </main>
@@ -136,19 +136,24 @@ const calcExp=(mfg,shelf,rule)=>{if(!mfg||!(shelf>0))return '';const[y,m]=mfg.sp
 const autoTitle=d=>{const c=String(d.country||'').trim(),o=String(d.orderNo||'').trim(),y=String(d.year||'').trim().slice(-2);
   if(!c&&!o)return '';return 'Packing List of '+[c,o?(y?o+'/'+y:o):''].filter(Boolean).join(' ')+' Order'};
 const kg=x=>Number(x.wt)/(x.unit==='g'?1000:1);
+const titleWithPO=d=>{const t=d.title||autoTitle(d)||'Packing List',po=String(d.poNo||'').trim();return po&&po.toUpperCase()!=='NA'?t+' (PO No. '+po+')':t};
+const DRUG={"14002666": [6.7, 1.03], "14004203": [1.7, 1.03], "14005332": [0.6, 1.03], "14005354": [1.1, 1.04], "14005355": [0.6, 1.04], "14004944": [0.6, 1.03], "14002521": [0.6, 1.03], "14003281": [10.7, 1.03], "14004037": [50.5, 1.03], "14004560": [0.6, 1.04], "14004534": [0.6, 1.03], "14003293": [0.7, 1.03], "14003294": [1.2, 1.03], "14002207": [5.15, 1.04], "14001910": [0.6, 1.03], "14005745": [0.6, 1.03], "14004284": [0.6, 1.03], "14001917": [0.7, 1.04], "14001913": [0.7, 1.04], "14002208": [1.2, 1.04]};
+const MASTER_KG={"14002666": 0.0412, "14004203": 0.0412, "14005332": 0.0412, "14005354": 0.0412, "14005355": 0.0422, "14004944": 0.0412, "14002521": 0.0412, "14003281": 0.0412, "14004037": 0.0412, "14004560": 0.0412, "14004534": 0.0312, "14003293": 0.0412, "14003294": 0.0284, "14002207": 0.0412, "14001910": 0.0412, "14005745": 0.0412, "14004284": 0.0324, "14001917": 0.0412, "14001913": 0.0412, "14002208": 0.0365, "14006171": 0.0412, "14005543": 0.0412};
+function migrate(db){for(const p of db.products){const v=DRUG[p.code];if(v){if(p.volume===undefined)p.volume=v[0];if(p.density===undefined)p.density=v[1]}if(p.unit!=='g'&&MASTER_KG[p.code]&&Math.abs(Number(p.wt)/1000-MASTER_KG[p.code])<1e-9){p.wt=Number(p.wt)/1000;p.unit='kg'}}for(const b of db.boxes){const m=SEED.boxes.find(x=>x.key===b.key);if(b.unit!=='g'&&m&&Math.abs(Number(b.wt)/1000-m.wt)<1e-9){b.wt=Number(b.wt)/1000;b.unit='kg'}}}
 function buildPlan(d,db){
   const cartons=[],warn=[];let no=0;
   d.lines.forEach((l,ix)=>{
     const qty=parseInt(l.qty,10);if(!l.code||!(qty>0))return;
     const p=db.products.find(x=>x.code===l.code);if(!p)return;
-    const keys=d.mode==='different'?(d.boxes||[]):d.mode==='same'?[d.box]:[];
-    if((d.mode==='different'&&keys.length<2)||!keys.length||!keys[0]){warn.push('Select cold box mode and type(s).');return}
+    const keys=l.box?[l.box]:d.mode==='different'?(d.boxes||[]):d.mode==='same'?[d.box]:[];
+    if((!l.box&&d.mode==='different'&&keys.length<2)||!keys.length||!keys[0]){warn.push('Select cold box mode and type(s).');return}
     const choices=db.boxes.filter(b=>keys.includes(b.key)&&Number.isInteger(p.caps[b.key])&&p.caps[b.key]>0).sort((a,b)=>p.caps[b.key]-p.caps[a.key]);
     if(!choices.length){warn.push(`Line ${ix+1}: ${p.name} has no capacity for selected cold boxes.`);return}
-    if(!l.batch||!l.mfg||!l.exp)warn.push(`Line ${ix+1}: ${p.name} - Batch/MFG/EXP complete na.`);
+    if(!l.batch||!l.mfg||!l.exp)warn.push(`Line ${ix+1}: ${p.name} - Complete the batch number, manufacturing date and expiry date.`);
     if(p.wt==null||p.wt===''||!Number.isFinite(Number(p.wt))||Number(p.wt)<=0||choices.some(b=>b.wt==null||b.wt===''||!Number.isFinite(Number(b.wt))||Number(b.wt)<0)){warn.push(`Line ${ix+1}: Check product and cold box weights in INFORMATION (kg).`);return}
+    if(!(Number(p.volume)>0&&Number(p.density)>0))warn.push(`Line ${ix+1}: Enter filled volume and density in INFORMATION.`);
     let left=qty;
-    const add=(b,k)=>{const net=r3(k*kg(p));cartons.push({no:++no,name:p.name,code:p.code,pack:p.pack||'',k,net,gross:r3(k*kg(p)+kg(b)),batch:l.batch||'',mfg:l.mfg||'',exp:l.exp||'',dim:b.dim});left-=k};
+    const add=(b,k)=>{const net=r3(k*kg(p));cartons.push({no:++no,name:p.name,code:p.code,pack:p.pack||'',k,drug:Number(p.volume)>0&&Number(p.density)>0?Number((k*p.volume*p.density/1000).toFixed(6)):'',net,gross:r3(k*kg(p)+kg(b)),batch:l.batch||'',mfg:l.mfg||'',exp:l.exp||'',dim:b.dim});left-=k};
     for(const b of choices){const cap=p.caps[b.key];while(left>=cap)add(b,cap)}
     if(left){const fit=[...choices].reverse().find(b=>p.caps[b.key]>=left);add(fit||choices[choices.length-1],left)}
   });
@@ -166,16 +171,20 @@ const cn=c=>/^\d{1,15}$/.test(c)?+c:c;
 const dimText=d=>String(d||'').replace(' (L X W X H)','\n(L X W X H)');
 async function buildXlsx(d,db,plan,Z,type){
   const zip=await Z.loadAsync(TPL_B64,{base64:true});
-  const title=d.title||autoTitle(d)||'Packing List';
+  const title=titleWithPO(d);
   /* PACKING LIST (sheet2) */
   let s2=await zip.file('xl/worksheets/sheet2.xml').async('string');
+  s2=s2.replace(/<c r="L\d+"[^>]*?(?:\/>|>[\s\S]*?<\/c>)/g,'');
+  s2=s2.replace(/<c r="([F-K])(\d+)"/g,(_,c,r)=>'<c r="'+String.fromCharCode(c.charCodeAt(0)+1)+r+'"');
+  s2=s2.replace(/<c r="G2"([^>]*?)(?:\/>|>[\s\S]*?<\/c>)/,m=>cx('F2',' s="139"','Drug Content Weight (KG)')+m);
+  s2=s2.replace(/A1:K1/g,'A1:L1');
   s2=setCell(s2,'A1',title);
-  const ST={"A": 145, "B": 146, "C": 147, "D": 148, "E": 149, "F": 150, "G": 151, "H": 152, "I": 153, "J": 154, "K": 155};
+  const ST={"A": 145, "B": 146, "C": 147, "D": 148, "E": 149, "F": 150, "G": 151, "H": 151, "I": 152, "J": 153, "K": 154, "L": 155};
   const rows=plan.cartons.map((k,i)=>{
     const r=i+3,dt=dimText(k.dim).split('\n');
     const lines=1;
-    const V={A:k.no,B:k.name,C:cn(k.code),D:k.pack,E:k.k,F:k.net,G:k.gross,H:k.batch,I:fmtM(k.mfg),J:fmtM(k.exp),K:dt.join('\n')};
-    return `<row r="${r}" spans="1:11" ht="20.25" customHeight="1">`+Object.keys(ST).map(c=>cx(c+r,` s="${ST[c]}"`,V[c])).join('')+'</row>';
+    const V={A:k.no,B:k.name,C:cn(k.code),D:k.pack,E:k.k,F:k.drug,G:k.net,H:k.gross,I:k.batch,J:fmtM(k.mfg),K:fmtM(k.exp),L:dt.join('\n')};
+    return `<row r="${r}" spans="1:12" ht="20.25" customHeight="1">`+Object.keys(ST).map(c=>cx(c+r,` s="${ST[c]}"`,V[c])).join('')+'</row>';
   }).join('');
   const a=s2.indexOf('<row r="3"'),b=s2.indexOf('</sheetData>');
   s2=s2.slice(0,a)+rows+s2.slice(b);
@@ -183,17 +192,17 @@ async function buildXlsx(d,db,plan,Z,type){
 
   // Merge consecutive identical values in Product, Batch, MFG, EXP and Dimension columns.
   const mergeRefs=[];
-  for(const col of ['B','H','I','J','K']){
+  for(const col of ['B','I','J','K','L']){
     let start=3, prev=null;
     for(let i=0;i<plan.cartons.length;i++){
-      const val=String(({B:plan.cartons[i].name,H:plan.cartons[i].batch,I:fmtM(plan.cartons[i].mfg),J:fmtM(plan.cartons[i].exp),K:dimText(plan.cartons[i].dim).replace(/\n/g,' ')})[col]||'');
+      const val=String(({B:plan.cartons[i].name,I:plan.cartons[i].batch,J:fmtM(plan.cartons[i].mfg),K:fmtM(plan.cartons[i].exp),L:dimText(plan.cartons[i].dim).replace(/\n/g,' ')})[col]||'');
       if(i===0){prev=val;start=3;continue;}
       if(val!==prev){if(i+2-start>=1)mergeRefs.push(`${col}${start}:${col}${i+2}`);start=i+3;prev=val;}
     }
     if(plan.cartons.length+2-start>=1)mergeRefs.push(`${col}${start}:${col}${plan.cartons.length+2}`);
   }
   const heights=plan.cartons.map(()=>20.25);
-  for(const col of ['B','K']){
+  for(const col of ['B','L']){
     for(let i=0;i<plan.cartons.length;){let j=i+1;const value=col==='B'?plan.cartons[i].name:plan.cartons[i].dim;
       while(j<plan.cartons.length&&(col==='B'?plan.cartons[j].name:plan.cartons[j].dim)===value)j++;
       const lines=col==='B'?Math.ceil(String(value).length/30):dimText(value).split('\n').reduce((a,t)=>a+Math.ceil(t.length/30),0);
@@ -212,16 +221,16 @@ async function buildXlsx(d,db,plan,Z,type){
     }
   }
   {
-    s2=s2.replace(/<c r="[LMNO]\d+"[^>]*?(?:\/>|>[\s\S]*?<\/c>)/g,'');
+    s2=s2.replace(/<c r="[MNO]\d+"[^>]*?(?:\/>|>[\s\S]*?<\/c>)/g,'');
     s2=s2.replace(/<mergeCell ref="M1:N1"\/>/,'');
     s2=s2.replace(/<col\b[^>]*\bmin="(?:13|14)"[^>]*\/>/g,'');
     s2=s2.replace('</cols>','<col min="13" max="14" hidden="1" width="2" customWidth="1"/></cols>');
-    s2=s2.replace(/<dimension ref="[^"]*"\/>/,`<dimension ref="A1:K${Math.max(2,plan.cartons.length+2)}"/>`);
+    s2=s2.replace(/<dimension ref="[^"]*"\/>/,`<dimension ref="A1:L${Math.max(2,plan.cartons.length+2)}"/>`);
   }
 
   s2=s2.replace(/<mergeCells count="\d+">([\s\S]*?)<\/mergeCells>/,(_,body)=>`<mergeCells count="${(body.match(/<mergeCell /g)||[]).length}">${body}</mergeCells>`);
-  const widths=[10,38,16,15,16,14,14,18,15,15,38];
-  for(const k of plan.cartons){widths[2]=Math.max(widths[2],String(k.code).length+3);widths[3]=Math.max(widths[3],String(k.pack).length+3);widths[7]=Math.max(widths[7],String(k.batch).length+3)}
+  const widths=[10,38,16,15,16,22,14,14,18,15,15,38];
+  for(const k of plan.cartons){widths[2]=Math.max(widths[2],String(k.code).length+3);widths[3]=Math.max(widths[3],String(k.pack).length+3);widths[8]=Math.max(widths[8],String(k.batch).length+3)}
   s2=s2.replace(/<cols>[\s\S]*?<\/cols>/,'<cols>'+widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')+'</cols>');
   zip.file('xl/worksheets/sheet2.xml',s2);
   zip.remove('xl/worksheets/sheet1.xml');
@@ -234,11 +243,11 @@ async function buildXlsx(d,db,plan,Z,type){
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='packing-list-coldchain-v1';
-const newDraft=()=>({year:new Date().getFullYear(),country:'',orderNo:'',title:'',box:'',mode:'',boxes:[],lines:[{code:'',batch:'',mfg:'',exp:'',qty:'',box:''}],serials:{}});
+const newDraft=()=>({year:new Date().getFullYear(),country:'',orderNo:'',poNo:'',title:'',box:'',mode:'',boxes:[],lines:[{code:'',batch:'',mfg:'',exp:'',qty:'',box:''}],serials:{}});
 let db;
 try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!db||!db.products||!db.boxes)db={boxes:SEED.boxes,products:SEED.products};
-if(!db.draft)db.draft=newDraft();
+if(!db.draft)db.draft=newDraft();migrate(db);
 const D=()=>db.draft;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert('Local storage save failed. Download a backup now.')}};
 const num=v=>{const n=parseFloat(v);return isNaN(n)?null:n};
@@ -249,7 +258,7 @@ $('#nav').onclick=e=>{const t=e.target.dataset.t;if(!t)return;
   if(t==='ord')renderOrder();};
 
 /* order */
-const F={yr:'year',country:'country',ordNo:'orderNo',title:'title',box:'box',mode:'mode'};
+const F={yr:'year',country:'country',ordNo:'orderNo',poNo:'poNo',title:'title',box:'box',mode:'mode'};
 function renderOrder(){
   if(D().mode===undefined)D().mode=D().box?'same':'';
   D().boxes=(D().boxes||[]).filter(k=>db.boxes.some(b=>b.key===k));
@@ -265,7 +274,7 @@ const recalc=l=>{const p=db.products.find(x=>x.code===l.code);const e=p&&calcExp
 for(const id in F)$('#'+id).oninput=e=>{D()[F[id]]=e.target.value;save();if(id==='mode')renderOrder();else renderPlan()};
 $('#boxChoices').onchange=()=>{D().boxes=[...$('#boxChoices').querySelectorAll('input:checked')].map(x=>x.value);save();renderPlan()};
 function renderLines(){
-  const bo='<option value="">Default</option>'+db.boxes.map(b=>`<option value="${b.key}">${esc(b.label)}</option>`).join('');
+  const bo='<option value="">Automatic (shipment selection)</option>'+db.boxes.map(b=>`<option value="${b.key}">${esc(b.label)}</option>`).join('');
   const po='<option value="">-- select product --</option>'+db.products.map(p=>`<option value="${esc(p.code)}">${esc(p.name)}</option>`).join('');
   $('#lines').innerHTML=D().lines.map((l,i)=>`<tr>
    <td><select data-i="${i}" data-k="code">${po}</select></td>
@@ -274,7 +283,7 @@ function renderLines(){
    <td><input data-i="${i}" data-k="mfg" value="${esc(fmtM(l.mfg))}" placeholder="JUL 26"></td>
    <td><input data-i="${i}" data-k="exp" value="${esc(fmtM(l.exp))}" placeholder="JUN 29"></td>
    <td><input type="number" min="1" data-i="${i}" data-k="qty" value="${esc(l.qty)}"></td>
-   
+   <td><select data-i="${i}" data-k="box">${bo}</select></td>
    <td><button class="x" data-del="${i}" title="Remove">&times;</button></td></tr>`).join('');
   document.querySelectorAll('#lines select').forEach(s=>{s.value=D().lines[s.dataset.i][s.dataset.k]||''});
 }
@@ -294,40 +303,40 @@ function renderPlan(){
   $('#title').placeholder=autoTitle(D())||'Packing List of NEPAL 144/26 Order';
   const p=buildPlan(D(),db);
   $('#warns').innerHTML=p.warn.map(w=>`<div class="warn">${esc(w)}</div>`).join('');
-  if(!p.cartons.length){$('#plan').innerHTML='<tr><td colspan="11" class="empty">Product ar quantity dile cartons ekhane ashbe.</td></tr>';$('#tot').innerHTML='';return}
-  $('#plan').innerHTML=p.cartons.map(k=>`<tr><td>${k.no}</td><td>${esc(k.name)}</td><td>${esc(k.code)}</td><td>${esc(k.pack)}</td><td class="n">${k.k}</td><td class="n">${k.net.toFixed(1)}</td><td class="n">${k.gross.toFixed(1)}</td><td>${esc(k.batch)}</td><td>${fmtM(k.mfg)}</td><td>${fmtM(k.exp)}</td><td>${esc(k.dim)}</td>
+  if(!p.cartons.length){$('#plan').innerHTML='<tr><td colspan="12" class="empty">Select a product and enter a quantity to preview cartons.</td></tr>';$('#tot').innerHTML='';return}
+  $('#plan').innerHTML=p.cartons.map(k=>`<tr><td>${k.no}</td><td>${esc(k.name)}</td><td>${esc(k.code)}</td><td>${esc(k.pack)}</td><td class="n">${k.k}</td><td class="n">${k.drug}</td><td class="n">${k.net.toFixed(3)}</td><td class="n">${k.gross.toFixed(3)}</td><td>${esc(k.batch)}</td><td>${fmtM(k.mfg)}</td><td>${fmtM(k.exp)}</td><td>${esc(k.dim)}</td>
 </tr>`).join('');
   const s=f=>r3(p.cartons.reduce((a,k)=>a+f(k),0));
-  $('#tot').innerHTML=`<tr><td colspan="4">Total (${p.cartons.length} cartons)</td><td class="n">${s(k=>k.k)}</td><td class="n">${s(k=>k.net).toFixed(1)}</td><td class="n">${s(k=>k.gross).toFixed(1)}</td><td colspan="4"></td></tr>`;
+  $('#tot').innerHTML='';
 }
 $('#plan').oninput=e=>{const c=e.target.dataset.c;if(c){D().serials[c]=e.target.value;save()}};
-$('#clr').onclick=()=>{if(confirm('Ei order-er sob data clear korbe?')){db.draft=newDraft();save();renderOrder()}};
+$('#clr').onclick=()=>{if(confirm('Clear all current order details?')){db.draft=newDraft();save();renderOrder()}};
 $('#dl').onclick=()=>{
   const p=buildPlan(D(),db);
-  if(!p.cartons.length){alert('Age product ar quantity dao.');return} if(p.warn.length){alert(p.warn.join('\n'));return}
+  if(!p.cartons.length){alert('Select a product and enter a quantity first.');return} if(p.warn.length){alert(p.warn.join('\n'));return}
   const nm=[D().country,D().orderNo].filter(Boolean).join('_').replace(/[^\w\-]+/g,'_')||'order';
   buildXlsx({...D(),printLogger:false},db,p,JSZip,'blob').then(bl=>{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=`PackingList_${nm}.xlsx`;a.click()})
-   .catch(err=>alert('Excel banate problem hoise: '+err.message));
+   .catch(err=>alert('Excel export failed: '+err.message));
 };
 
 /* INFORMATION */
 const newKey=()=>'C'+Math.random().toString(36).slice(2,8);
 function renderHead(){
-  $('#phead').innerHTML='<tr><th>Code</th><th style="width:24%">Product name</th><th>Shelf life (yrs)</th><th>Weight / UB</th><th>Unit</th><th>Pack size</th>'+db.boxes.map(b=>`<th>Packs in ${esc(b.label)}</th>`).join('')+'<th></th></tr>';
+  $('#phead').innerHTML='<tr><th>Code</th><th style="width:24%">Product name</th><th>Shelf life (yrs)</th><th>Weight / UB</th><th>Unit</th><th>Pack size</th><th>Filled Volume (mL)</th><th>Density</th>'+db.boxes.map(b=>`<th>Packs in ${esc(b.label)}</th>`).join('')+'<th></th></tr>';
 }
 const unitSelect=(x,attrs)=>`<select ${attrs}><option value="kg" ${x.unit!=='g'?'selected':''}>kg</option><option value="g" ${x.unit==='g'?'selected':''}>g</option></select>`;
 function renderProducts(){
   $('#blist').innerHTML=db.boxes.map((b,i)=>`<tr><td><input data-b="${i}" data-k="label" value="${esc(b.label)}"></td><td><input data-b="${i}" data-k="dim" value="${esc(b.dim)}" placeholder="49 CM x 48 CM x 48 CM (L X W X H)"></td><td><input type="number" step="any" min="0" data-b="${i}" data-k="wt" value="${esc(b.wt)}"></td><td>${unitSelect(b,`data-b="${i}" data-k="unit"`)}</td><td><button class="x" data-bdel="${i}" title="Delete">&times;</button></td></tr>`).join('');
   renderHead();
-  const F=[['code','text'],['name','text'],['shelf','number'],['wt','number'],['unit','unit'],['pack','text']];
+  const F=[['code','text'],['name','text'],['shelf','number'],['wt','number'],['unit','unit'],['pack','text'],['volume','number'],['density','number']];
   $('#plist').innerHTML=db.products.map((p,i)=>'<tr>'+F.map(([k,t])=>t==='unit'?`<td>${unitSelect(p,`data-i="${i}" data-k="unit" data-t="text"`)}</td>`:`<td><input ${t==='text'?'':'type="number" step="any" min="0"'} data-i="${i}" data-k="${k}" data-t="${t}" value="${esc(p[k])}"></td>`).join('')+db.boxes.map(b=>`<td><input type="number" step="1" min="0" data-i="${i}" data-k="${b.key}" data-t="cap" value="${esc(p.caps&&p.caps[b.key])}"></td>`).join('')+`<td><button class="x" data-del="${i}" title="Delete">&times;</button></td></tr>`).join('');
 }
 $('#blist').onchange=e=>{const{b,k}=e.target.dataset;if(b===undefined)return;const v=e.target.value.trim();
   if(k==='label'&&!v){e.target.value=db.boxes[b].label;return}
   db.boxes[b][k]=k==='wt'?num(v):v;save();if(k==='label')renderHead()};
 $('#blist').onclick=e=>{const d=e.target.dataset.bdel;if(d===undefined)return;
-  if(db.boxes.length<2){alert('Kom-pokkhe ekta cold box thakte hobe.');return}
-  if(!confirm('Ei cold box delete korbe? Products-er oi cold box-er capacity-o muche jabe.'))return;
+  if(db.boxes.length<2){alert('At least one cold box must remain.');return}
+  if(!confirm('Delete this cold box and its associated product capacities?'))return;
   const k=db.boxes[d].key;db.boxes.splice(d,1);db.products.forEach(p=>{if(p.caps)delete p.caps[k]});
   save();renderProducts()};
 $('#addB').onclick=()=>{db.boxes.push({key:newKey(),label:'New cold box',dim:'',wt:null});save();renderProducts()};
@@ -336,7 +345,7 @@ $('#plist').onchange=e=>{const{i,k,t}=e.target.dataset;if(i===undefined)return;c
   else if(t==='number')p[k]=num(v);
   else{const nv=v.trim();if(k==='code'){if(!nv||db.products.some(q=>q!==p&&q.code===nv)){alert('Use a unique non-empty product code.');e.target.value=p.code;return}D().lines.forEach(l=>{if(l.code===p.code)l.code=nv})}p[k]=nv}
   if(k==='shelf')D().lines.filter(l=>l.code===p.code).forEach(recalc);save();renderOrder()};
-$('#plist').onclick=e=>{const d=e.target.dataset.del;if(d===undefined||!confirm('Ei product delete korbe?'))return;
+$('#plist').onclick=e=>{const d=e.target.dataset.del;if(d===undefined||!confirm('Delete this product?'))return;
   const c=db.products[d].code;D().lines.forEach(l=>{if(l.code===c)l.code=''});db.products.splice(d,1);save();renderProducts()};
 $('#addP').onclick=()=>{db.products.push({code:'',name:'',shelf:null,wt:null,pack:'',caps:{}});save();renderProducts();
   const r=$('#plist').lastElementChild;if(r)r.querySelector('input').focus()};
@@ -361,16 +370,16 @@ $('#f1').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileRe
     for(let r=1;r<rows.length;r++){const x=rows[r]||[];if(!x[0])continue;
       const o=old.find(p=>p.code===String(x[0])),caps=Object.assign({},o&&o.caps);
       left.forEach(([c,b])=>{caps[b.key]=num(x[c])});
-      list.push({code:String(x[0]),name:String(x[1]).replace(/\s+/g,' ').trim(),shelf:num(x[2]),wt:num(x[3]),unit:'kg',pack:o?o.pack:'',caps})}
+      list.push({code:String(x[0]),name:String(x[1]).replace(/\s+/g,' ').trim(),shelf:num(x[2]),wt:num(x[3]),unit:'kg',pack:o?o.pack:'',volume:o?.volume,density:o?.density,caps})}
     if(!list.length)throw 0;
-    db.products=list;save();renderProducts();say(list.length+' products import hoyeche.');
-  }catch(err){say('Ei file-e "PRODUCT INFORMATION" sheet pawa jayni.')}};
+    db.products=list;migrate(db);save();renderProducts();say(list.length+' products imported successfully.');
+  }catch(err){say('The PRODUCT INFORMATION sheet could not be imported.')}};
   rd.readAsArrayBuffer(f);e.target.value=''};
 $('#bk').onclick=()=>{const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='packing-list-backup.json';a.click()};
 $('#rs').onclick=()=>$('#f2').click();
 $('#f2').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();
-  rd.onload=ev=>{try{const d=JSON.parse(ev.target.result);if(!d.products||!d.boxes||!d.boxes.length)throw 0;db=d;if(!db.draft)db.draft=newDraft();save();renderProducts();renderOrder();say('Restore hoyeche.')}catch(err){say('Valid backup file na.')}};
+  rd.onload=ev=>{try{const d=JSON.parse(ev.target.result);if(!d.products||!d.boxes||!d.boxes.length)throw 0;db=d;if(!db.draft)db.draft=newDraft();migrate(db);save();renderProducts();renderOrder();say('Backup restored successfully.')}catch(err){say('Invalid backup file.')}};
   rd.readAsText(f);e.target.value=''};
 
 renderProducts();renderOrder();
@@ -378,7 +387,7 @@ $('#homeOrder').onclick=()=>document.querySelector('nav button[data-t="ord"]').c
 $('#homeInfo').onclick=()=>document.querySelector('nav button[data-t="prod"]').click();
 function paint(){document.querySelectorAll('input:not([type=file]):not([type=checkbox]),select').forEach(e=>e.classList.toggle('pending',!e.value.trim()&&e.id!=='title'&&e.dataset.k!=='exp'))}
 document.addEventListener('input',paint);document.addEventListener('change',paint);new MutationObserver(paint).observe(document.body,{childList:true,subtree:true});paint();
-let installEvent;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e});$('#install').onclick=async()=>{if(installEvent){await installEvent.prompt();installEvent=null}else alert('Use Chrome or Edge menu > Install app / Install this site as an app. If already installed, open from Start menu.')};
+const installed=()=>matchMedia('(display-mode: standalone)').matches||localStorage.getItem('ipv-installed')==='1';const hideInstall=()=>$('#install').hidden=installed();hideInstall();window.addEventListener('appinstalled',()=>{localStorage.setItem('ipv-installed','1');hideInstall()});let installEvent;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;localStorage.removeItem('ipv-installed');hideInstall()});$('#install').onclick=async()=>{if(installEvent){await installEvent.prompt();installEvent=null}else alert('Use Chrome or Edge menu > Install app / Install this site as an app. If already installed, open from Start menu.')};
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(console.error);
 </script>
 </body>
